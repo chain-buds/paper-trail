@@ -1,4 +1,4 @@
-# read-paper
+# paper-trail
 
 读论文的 agent skill：从本地 PDF 重建论证链，生成**可核查、可归档、可积累**的中文阅读笔记，并把每篇论文织入你的个人学术脉络。
 
@@ -18,7 +18,7 @@
 ## 目录结构
 
 ```text
-read-paper/
+paper-trail/
 ├── SKILL.md                       # 主提示词
 ├── agents/openai.yaml             # agent 界面元数据
 ├── references/
@@ -32,7 +32,7 @@ read-paper/
 
 ## 安装
 
-把整个 `read-paper/` 目录复制到 agent 的 skills 目录即可：
+把整个 `paper-trail/` 目录复制到 agent 的 skills 目录即可：
 
 - Kimi Code：`~/.kimi-code/skills/`
 - Claude Code：`~/.claude/skills/`

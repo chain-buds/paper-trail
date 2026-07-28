@@ -1,4 +1,4 @@
-"""将 read-paper 的 Markdown 笔记渲染为自包含 HTML（内联样式、目录、KaTeX 公式、代码块复制按钮）。
+"""将 paper-trail 的 Markdown 笔记渲染为自包含 HTML（内联样式、目录、KaTeX 公式、代码块复制按钮）。
 
 用法：python render-note.py <笔记.md>
 输出：同目录同名 .html。HTML 只由本脚本从 MD 生成，不手改；MD 修改后重新运行本脚本。
