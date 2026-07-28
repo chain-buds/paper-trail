@@ -62,4 +62,4 @@ read-paper/
 
 ## License
 
-待定（上传前补充，建议 MIT）。
+MIT（见 [LICENSE](LICENSE)）。
