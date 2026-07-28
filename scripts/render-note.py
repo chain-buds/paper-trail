@@ -1,4 +1,4 @@
-"""将 read-paper 的 Markdown 笔记渲染为自包含 HTML（内联样式、目录、KaTeX 公式）。
+"""将 read-paper 的 Markdown 笔记渲染为自包含 HTML（内联样式、目录、KaTeX 公式、代码块复制按钮）。
 
 用法：python render-note.py <笔记.md>
 输出：同目录同名 .html。HTML 只由本脚本从 MD 生成，不手改；MD 修改后重新运行本脚本。
@@ -31,15 +31,40 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   th {{ background: #f6f8fa; }}
   tr:nth-child(even) td {{ background: #fafbfc; }}
   code {{ background: #eff1f3; border-radius: 4px; padding: .1em .35em; font-size: .88em; }}
-  pre code {{ display: block; padding: .8rem 1rem; overflow-x: auto; line-height: 1.5; }}
+  pre {{ position: relative; }}
+  pre code {{ display: block; padding: .8rem 1rem; overflow-x: auto; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }}
+  .copy-btn {{ position: absolute; top: .4rem; right: .4rem; padding: .15rem .55rem; font-size: .75rem;
+              border: 1px solid #d0d7de; border-radius: 6px; background: #f6f8fa; color: #57606a; cursor: pointer; }}
+  .copy-btn:hover {{ background: #eaeef2; color: #1f2328; }}
   blockquote {{ margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid #d0d7de; color: #57606a; }}
   a {{ color: #0969da; text-decoration: none; }}
   a:hover {{ text-decoration: underline; }}
-  @media print {{ body {{ margin: 0; max-width: none; }} }}
+  @media print {{ body {{ margin: 0; max-width: none; }} .copy-btn {{ display: none; }} }}
 </style>
 </head>
 <body>
 {content}
+<script>
+document.addEventListener('DOMContentLoaded', () => {{
+  document.querySelectorAll('pre').forEach(pre => {{
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = '复制';
+    btn.addEventListener('click', async () => {{
+      const code = pre.querySelector('code');
+      const text = (code ? code.innerText : pre.innerText);
+      try {{
+        await navigator.clipboard.writeText(text);
+        btn.textContent = '已复制';
+      }} catch (e) {{
+        btn.textContent = '复制失败';
+      }}
+      setTimeout(() => {{ btn.textContent = '复制'; }}, 1500);
+    }});
+    pre.appendChild(btn);
+  }});
+}});
+</script>
 </body>
 </html>
 """
