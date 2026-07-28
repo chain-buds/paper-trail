@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burd-2026-vs-Abrahams-2026-对比</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
+<style>
+  body { max-width: 880px; margin: 2rem auto; padding: 0 1.2rem; color: #1f2328;
+         font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; line-height: 1.75; }
+  h1 { font-size: 1.6rem; border-bottom: 2px solid #d0d7de; padding-bottom: .4rem; }
+  h2 { font-size: 1.25rem; margin-top: 2rem; border-bottom: 1px solid #eaecef; padding-bottom: .25rem; }
+  h3 { font-size: 1.05rem; margin-top: 1.4rem; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .92rem; }
+  th, td { border: 1px solid #d0d7de; padding: .4rem .6rem; text-align: left; vertical-align: top; }
+  th { background: #f6f8fa; }
+  tr:nth-child(even) td { background: #fafbfc; }
+  code { background: #eff1f3; border-radius: 4px; padding: .1em .35em; font-size: .88em; }
+  pre { position: relative; }
+  pre code { display: block; padding: .8rem 1rem; overflow-x: auto; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+  .copy-btn { position: absolute; top: .4rem; right: .4rem; padding: .15rem .55rem; font-size: .75rem;
+              border: 1px solid #d0d7de; border-radius: 6px; background: #f6f8fa; color: #57606a; cursor: pointer; }
+  .copy-btn:hover { background: #eaeef2; color: #1f2328; }
+  blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid #d0d7de; color: #57606a; }
+  a { color: #0969da; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  @media print { body { margin: 0; max-width: none; } .copy-btn { display: none; } }
+</style>
+</head>
+<body>
+<h1 id="magnetic-resonance-control-of-spin-correlated-radical-pair-dynamics-in-vivo-vs-quantum-spin-resonance-in-engineered-proteins-for-multimodal-sensing">Magnetic resonance control of spin-correlated radical pair dynamics in vivo vs Quantum spin resonance in engineered proteins for multimodal sensing</h1>
+<ul>
+<li>论文 A：<a href="../Burd-2026-体内磁共振控制自由基对/">Burd-2026-体内磁共振控制自由基对</a></li>
+<li>论文 B：<a href="../Abrahams-2026-MagLOV量子自旋共振/">Abrahams-2026-MagLOV量子自旋共振</a></li>
+<li>阅读模式：方法对比（结论对齐为辅）</li>
+</ul>
+<h2 id="_1">一键复制归档卡片</h2>
+<pre><code class="language-text">论文A：Magnetic resonance control of spin-correlated radical pair dynamics in vivo | Burd | 2026 | 10.1038/s41586-026-10282-4
+论文B：Quantum spin resonance in engineered proteins for multimodal sensing | Abrahams | 2026 | 10.1038/s41586-025-09971-3
+比较问题：同一窗口期两篇&quot;荧光蛋白+自由基对磁共振&quot;论文，体系设计与结论是什么关系？矛盾还是互补？
+一句话判断：表面不一致（实为互补）——同一物理机制的两条体系路线：A 走&quot;外源黄素+RFP、动物活体控制&quot;，B 走&quot;结合态黄素+LOV2、细菌单细胞传感&quot;
+最关键差异：辅因子定位（游离 FMN 双分子反应 vs 结合态 FMN 单分子体系）与宿主（线虫 vs 大肠杆菌）
+最可能原因：目标不同——A 要证明动物活体可控（control），B 要做可进化传感平台（sensing）
+与我的研究方向：两条路线各自的取舍是设计磁敏蛋白体系的核心决策
+标签：自旋化学；RYDMR/ODMR；荧光蛋白；平行工作；方法对比
+</code></pre>
+<h2 id="_2">比较结论先行</h2>
+<ul>
+<li><strong>是否在回答同一个问题：</strong> 不完全是。共享底层问题（能否用荧光蛋白自由基对做基因编码的磁共振体系），但 A 的落点是"动物活体控制反应产率"，B 的落点是"可工程化的量子传感平台" [A, PDF p. 1; B, PDF p. 1]。</li>
+<li><strong>结论是否真正冲突：</strong> 不冲突。所有重叠事实一致：RYDMR/ODMR 为 ESR 本质、三重态出生自由基对、室温可行。两篇甚至互相引用（A 引 B 为参考文献 16；B 引 A 的预印本为参考文献 37），且有共同作者（M. Ingaramo、A. G. York）[A, PDF p. 5, 参考文献 16; B, PDF p. 8, 参考文献 37]。</li>
+<li><strong>最能解释差异的因素：</strong> 辅因子定位与宿主选择——这两个设计决策几乎决定了其余全部差异（效应量、预光照需求、通量、应用形态）。</li>
+<li><strong>当前证据不能排除什么：</strong> 两条路线孰优孰劣无法判定——没有同一装置、同一宿主、同一读出条件下的直接对比数据。</li>
+</ul>
+<h2 id="_3">研究问题与结论对齐</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>论文 A（Burd）</th>
+<th>论文 B（Abrahams）</th>
+<th>是否可比 / 影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>研究问题</td>
+<td>动物活体内能否用磁共振控制 SCRP 反应</td>
+<td>蛋白 ODMR 平台能否工程化并应用</td>
+<td>底层相同，落点不同</td>
+</tr>
+<tr>
+<td>研究对象</td>
+<td>mScarlet 等 RFP + 外源 FMN；纯化蛋白+转基因线虫</td>
+<td>AsLOV2 衍生 MagLOV（结合态 FMN）；E. coli+纯化蛋白</td>
+<td>体系互补</td>
+</tr>
+<tr>
+<td>核心变量</td>
+<td>B0（0–30 mT）、B1（0.1–0.59 mT）、光强、组织类型</td>
+<td>B0（0/10/21.6 mT）、射频频率、变体、顺磁浓度</td>
+<td>A 偏场参数，B 偏蛋白参数</td>
+</tr>
+<tr>
+<td>结果指标</td>
+<td>MFE、RYDMR 幅度、B1/2、FWHM、空间分布</td>
+<td>MFE、ODMR 对比度、τ、分类准确率、定位精度</td>
+<td>部分可比（MFE/共振幅度）</td>
+</tr>
+<tr>
+<td>作者结论</td>
+<td>活体磁共振控制成立，展望控制下游生化</td>
+<td>单细胞 ODMR 平台成立，演示四种传感模态</td>
+<td>不矛盾</td>
+</tr>
+<tr>
+<td>结论强度与边界</td>
+<td>体外强、体内中（n=1 多）；未耦合下游</td>
+<td>平台强、应用中（概念验证多）；传感非调控</td>
+<td>都未触达"控制生化过程"</td>
+</tr>
+</tbody>
+</table>
+<p>证据：A [PDF p. 2–5]; B [PDF p. 2–7]。</p>
+<h2 id="_4">方法对比矩阵</h2>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>论文 A</th>
+<th>论文 B</th>
+<th>差异可能造成的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>蛋白/辅因子</td>
+<td>mScarlet（色素即荧光团）+ 游离 FMN，双分子反应 [A, PDF p. 4]</td>
+<td>LOV2 结合态 FMN（FMN 即荧光团），单分子体系 [B, PDF p. 4]</td>
+<td>A 需蓝光预还原 FMN 且浓度依赖；B 免添加剂免预照，化学计量固定</td>
+</tr>
+<tr>
+<td>自由基对组成</td>
+<td>色素三重态+FMNH2 衍生（供体身份"probably"）[A, PDF p. 4]</td>
+<td>³FMN*+芳香氨基酸（W491 候选未定）[B, PDF p. 5]</td>
+<td>两者供体身份都未最终确认</td>
+</tr>
+<tr>
+<td>读出波长</td>
+<td>红（mScarlet 约 600+ nm）[A, PDF p. 2]</td>
+<td>绿（FMN 约 500–550 nm）[B, PDF p. 4]</td>
+<td>A 组织穿透更好；B 与自发荧光重叠更多但锁相可抗</td>
+</tr>
+<tr>
+<td>射频装置</td>
+<td>LGR 谐振腔（约 450 MHz，Q 约 600），Helmholtz 扫 B0 [A, PDF p. 7]</td>
+<td>永磁体+stripline（显微）；电磁铁开关（MFE）；鸟笼线圈 500 MHz（定位）[B, PDF p. 9–11]</td>
+<td>A 场参数控制精细；B 装置简单、适合高通量</td>
+</tr>
+<tr>
+<td>宿主与制样</td>
+<td>C. elegans（麻痹固定，琼脂糖）[A, PDF p. 8]</td>
+<td>E. coli（悬液/菌落/微流控）[B, PDF p. 9–10]</td>
+<td>A 组织分辨但通量低、n=1 多；B 高通量、千细胞平均</td>
+</tr>
+<tr>
+<td>光条件</td>
+<td>440 预还原+520/561 激发；体内 561 nm 约 40 W cm⁻² [A, PDF p. 2, p. 8]</td>
+<td>450 nm 约 800 mW cm⁻² [B, PDF p. 3]</td>
+<td>A 光剂量高两个量级，光毒性风险更突出</td>
+</tr>
+<tr>
+<td>工程化</td>
+<td>无进化；比较现成 RFP 变体 [A, PDF p. 3]</td>
+<td>11 轮定向进化（NNK 全单点）[B, PDF p. 9]</td>
+<td>B 的性能可继续优化；A 依赖天然蛋白</td>
+</tr>
+<tr>
+<td>数据处理</td>
+<td>双洛伦兹拟合+F 检验像素块筛选 [A, PDF p. 7]</td>
+<td>指数拟合+XGBoost 分类+去卷积 [B, PDF p. 10–11]</td>
+<td>A 的展示有筛选偏倚；B 的定量更统计化</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">关键结果逐项对比</h2>
+<table>
+<thead>
+<tr>
+<th>结果</th>
+<th>论文 A 的证据</th>
+<th>论文 B 的证据</th>
+<th>一致 / 不一致</th>
+<th>解释边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MFE 幅度</td>
+<td>体外约 20%（mScarlet 家族）[A, PDF p. 3, Fig. 2]</td>
+<td>单细胞约 -50%（MagLOV2，in-cell）[B, PDF p. 2, Fig. 1]</td>
+<td>表面不一致</td>
+<td>体系不同（游离 vs 结合、读出定义不同），不矛盾；B 纯化蛋白 MFE 也显著变小 [B, PDF p. 7]</td>
+</tr>
+<tr>
+<td>共振幅度</td>
+<td>体外 RYDMR 近 10% [A, PDF p. 3]</td>
+<td>单细胞 ODMR 约 10% [B, PDF p. 2]</td>
+<td>一致</td>
+<td>量级相同</td>
+</tr>
+<tr>
+<td>体内效应</td>
+<td>线虫 MFE 约 6%、RYDMR 约 1% [A, PDF p. 3, p. 5]</td>
+<td>细菌单细胞 MFE -50% [B, PDF p. 2]</td>
+<td>表面不一致</td>
+<td>A 归因于内源游离黄素浓度低 [A, PDF p. 3]；宿主与辅因子定位差异可解释</td>
+</tr>
+<tr>
+<td>机制模型</td>
+<td>借用 Xiang 模型（FMNH2→三重态→SCRP）[A, PDF p. 4]</td>
+<td>自建光循环（³FMN*+供体→RP1/RP2）[B, PDF p. 4, Fig. 3e]</td>
+<td>一致（同族机制）</td>
+<td>均为三重态出生 SCRP；细节各自未闭环</td>
+</tr>
+<tr>
+<td>相干/线宽</td>
+<td>相干时间下限 4(1) ns（线宽 72 MHz）[A, PDF p. 4]</td>
+<td>ODMR 线宽约 80 MHz（作定位参数）[B, PDF p. 11]</td>
+<td>一致</td>
+<td>线宽同量级；都未直接测相干时间</td>
+</tr>
+<tr>
+<td>应用方向</td>
+<td>控制（展望神经/基因表达）[A, PDF p. 4]</td>
+<td>传感（四模态演示）[B, PDF p. 5–7]</td>
+<td>互补</td>
+<td>无重叠主张，无冲突</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_6">为什么会不同</h2>
+<h3 id="_7">论文直接证明的差异</h3>
+<ol>
+<li>辅因子定位：A 的游离 FMN 需要蓝光预还原为 FMNH2 且效应依赖浓度；B 的结合态 FMN 免预照免添加 [A, PDF p. 4; B, PDF p. 4]。</li>
+<li>宿主与通量：A 的动物宿主牺牲通量换组织分辨（n=1 轨迹为主）；B 的细菌宿主支持千细胞平均与分类器统计 [A, PDF p. 5; B, PDF p. 2, p. 5]。</li>
+<li>读出与装置复杂度：A 的 LGR+低温漂热控追求场参数精度；B 的永磁体+显微镜追求可及性 [A, PDF p. 7; B, PDF p. 9]。</li>
+</ol>
+<h3 id="_8">有证据支持的可能原因</h3>
+<ol>
+<li><strong>原因：</strong> B 的大 MFE 源于结合态化学计量固定+定向进化优化。</li>
+<li><strong>支持证据：</strong> B 纯化蛋白 MFE 反而低于细胞内 [B, PDF p. 7]；A 的游离 FMN 体系效应随浓度变化 [A, PDF p. 2–3]。</li>
+<li><strong>仍缺什么：</strong> 同一蛋白在两种定位（游离/结合）下的对照实验。</li>
+<li><strong>原因：</strong> A 体内效应小的主因是辅因子供给而非蛋白本身。</li>
+<li><strong>支持证据：</strong> A 自述内源游离黄素低 [A, PDF p. 3]；A 的 mScarlet-MagLOV 融合蛋白正是为解决共定位（SI）[A, PDF p. 3]。</li>
+<li><strong>仍缺什么：</strong> 融合蛋白的体内定量数据（在 SI，未提供）。</li>
+</ol>
+<h3 id="_9">尚无证据的待验证假设</h3>
+<ol>
+<li>两条路线会汇合：B 的进化能力移植到 A 的动物体系（或 A 的融合蛋白经 B 式筛选优化），可能同时获得大效应与动物兼容性（推断）。</li>
+<li>MFE 动力学的组织/细胞间差异在两篇中都可能部分来自氧化还原微环境——若是，动力学本身可作氧化还原读出（推断）。</li>
+</ol>
+<h2 id="_10">如何判别这些解释</h2>
+<ol>
+<li><strong>交叉测量：</strong> 用 A 的 LGR-RYDMR 装置测 B 的 MagLOV 变体（及反之），同一装置下比较 MFE/共振参数——排除装置与读出定义差异，能直接检验"体系决定效应量"。</li>
+<li><strong>融合蛋白表征：</strong> 取 A 的 mScarlet-MagLOV 融合构建，体外比较其与 mScarlet+游离 FMN 的 MFE/RYDMR 浓度依赖性——检验"共定位是体内效应瓶颈"。</li>
+<li><strong>氧化还原操控：</strong> 在两体系中分别用 H2O2/DTT 梯度测 MFE 动力学响应——检验"动力学携带氧化还原信息"的假设。</li>
+</ol>
+<h2 id="_11">与我的研究方向的关系</h2>
+<ul>
+<li><strong>相关性等级：</strong> 直接相关</li>
+<li><strong>更适合迁移的方法及原因：</strong> B 的定向进化筛选方案与 lock-in/方差分解（高通量、统计化）；A 的 LGR 装置参数与 F 检验像素块筛选（场精度要求高时）。</li>
+<li><strong>对酶催化 / 定向进化的影响：</strong> B 证明"光谱/动力学表型"可作为筛选目标，不限于催化活性；筛选-应用条件一致性（B 的 25°C vs 37°C）是通用教训。</li>
+<li><strong>各论文的概念亮点判断（酶催化/定向进化适用）：</strong> A 不适用（非酶/非进化论文）。B：<strong>概念突破</strong>——活体单细胞室温 ODMR 是新能力且机制证据扎实，但规律未提炼、平行工作稀释"首次"成色；比较条件上，B 与竞争体系的对比（隐花色素还原速率、mScarlet3+FMN 需添加剂）基本公平 [B, PDF p. 4]。</li>
+<li><strong>对磁场、光、自旋化学 / 量子生物学的影响：</strong> 两篇合起来给出体系设计的决策树——游离 vs 结合（化学可调 vs 内生稳定）、动物 vs 细菌（组织分辨 vs 通量）、控制 vs 传感（下游耦合是共同空白）。</li>
+<li><strong>可形成的新假设（推断）：</strong> 用 B 式定向进化直接筛选"动物体内 MFE"表型（在线虫中筛 mScarlet 变体），可能绕开辅因子供给瓶颈。</li>
+</ul>
+<h2 id="_12">证据索引</h2>
+<h3 id="aburd-2026">论文 A（Burd-2026）</h3>
+<ul>
+<li>体外 RYDMR 定量：[PDF p. 2–3, Fig. 2]</li>
+<li>ESR 确证：[PDF p. 2, p. 4, Fig. 3]</li>
+<li>机制链：[PDF p. 4, p. 8; p. 15–17, ED Figs. 6–8]</li>
+<li>体内演示与组织差异：[PDF p. 2–3, p. 5, Fig. 4]</li>
+<li>装置与拟合：[PDF p. 7]</li>
+<li>活力检验：[PDF p. 8]</li>
+<li>详细笔记：<a href="../Burd-2026-体内磁共振控制自由基对/Burd-2026-体内磁共振控制自由基对-速读.md">速读</a> | <a href="../Burd-2026-体内磁共振控制自由基对/Burd-2026-体内磁共振控制自由基对-精读.md">精读</a></li>
+</ul>
+<h3 id="babrahams-2026">论文 B（Abrahams-2026）</h3>
+<ul>
+<li>单细胞 MFE/ODMR 与 ESR：[PDF p. 2, Fig. 1]</li>
+<li>定向进化：[PDF p. 3, Fig. 2; p. 9]</li>
+<li>机制光谱：[PDF p. 4, Fig. 3]</li>
+<li>多重化与 lock-in：[PDF p. 5, Fig. 4]</li>
+<li>空间定位：[PDF p. 6, Fig. 5]</li>
+<li>微环境传感：[PDF p. 7, Fig. 6]</li>
+<li>详细笔记：<a href="../Abrahams-2026-MagLOV量子自旋共振/Abrahams-2026-MagLOV量子自旋共振-速读.md">速读</a> | <a href="../Abrahams-2026-MagLOV量子自旋共振/Abrahams-2026-MagLOV量子自旋共振-精读.md">精读</a></li>
+</ul>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('pre').forEach(pre => {
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = '复制';
+    btn.addEventListener('click', async () => {
+      const code = pre.querySelector('code');
+      const text = (code ? code.innerText : pre.innerText);
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = '已复制';
+      } catch (e) {
+        btn.textContent = '复制失败';
+      }
+      setTimeout(() => { btn.textContent = '复制'; }, 1500);
+    });
+    pre.appendChild(btn);
+  });
+});
+</script>
+</body>
+</html>
